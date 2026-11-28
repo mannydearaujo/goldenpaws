@@ -69,7 +69,7 @@ Every page shares: header (logo lockup + hamburger nav), cream footer, favicons 
 3. **Never invent local facts.** Town-page local detail (roads, exits, borders, parks) must be verifiable, not fabricated.
 4. **Cat grooming is removed site-wide** — don't reintroduce it.
 5. Google rating displayed as **4.6**.
-6. Bath & Tidy Trim service includes complimentary teeth brushing / anal gland expression — keep this in service copy.
+6. Use the core grooming steps for Bath & Tidy Trim. List teeth brushing as a separate add-on. Omit the retired Senior Dog Package and the former complimentary add-on offer.
 7. Town pages must avoid doorway-page/duplicate-content risk: genuinely unique, human-voiced copy per town (real local detail, varied H2 structure, per-town FAQ). Visible FAQ copy and `FAQPage` JSON-LD must stay in sync.
 
 ## Nav + CTA + tracking conventions
@@ -212,6 +212,9 @@ Site audits clean against the `ai-search-readiness-audit` rubric (Strong band): 
 
 **Phase 17 — Christmas and New Year's holiday booking (November 28, 2026).**
 - Updated all 31 holiday banners and both flyer formats for December booking. Christmas week is open December 20 to 24 and closed December 25 and 26. New Year's week is open December 28 to 31. Open days run 8:00 AM to 5:00 PM. The homepage's structured holiday hours and the flyer's alternative text match the December schedule. Holiday CSS is `v=7`, JS is `v=6`, and the flyer URLs use `v=2`. The December flyer has its own session key, `gpHoliday2026:december:<page>`. The January 1 expiry still applies.
+
+**Phase 18 — service menu update (November 28, 2026).**
+- Removed the Senior Dog Package and the complimentary Bath & Tidy Trim add-on offer from the public service menu and homepage structured data. Refreshed the homepage and services sitemap dates.
 
 ## Outstanding / deferred work
 
