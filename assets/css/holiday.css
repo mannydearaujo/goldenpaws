@@ -1,9 +1,8 @@
 /* Golden Paws seasonal holiday 2026: festive top bar + flyer overlay.
-   Loaded only on index.html and book.html. Remove with assets/js/holiday.js
+   Loaded on pages with the site shell. Remove with assets/js/holiday.js
    and assets/holiday/ in early January 2027. */
-:root { --gp-pine: #17432B; --gp-pine-light: #21603D; }
 
-/* ---- Festive top bar: autumn (turkey, maple) blending into Christmas (holly, snow) ---- */
+/* ---- Festive top bar: evergreen, gold stars, holly and snow ---- */
 .gp-holiday-bar {
   position: relative; z-index: 120; color: #fff; line-height: 1.25; overflow: hidden;
   background:
@@ -11,18 +10,16 @@
     radial-gradient(circle at 19% 75%, rgba(255,255,255,.18) 0 2px, transparent 3px),
     radial-gradient(circle at 74% 30%, rgba(255,255,255,.2) 0 2px, transparent 3px),
     radial-gradient(circle at 90% 70%, rgba(255,255,255,.18) 0 2px, transparent 3px),
-    linear-gradient(90deg, #8E3B10 0%, #B4531A 24%, #6E4A1E 40%, #21603D 62%, #17432B 100%);
+    linear-gradient(90deg, #123D2D 0%, #21603D 54%, #17432B 100%);
 }
 .gp-holiday-bar::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px;
   background: repeating-linear-gradient(-45deg, #B51F2E 0 10px, #FFF7EF 10px 20px);
 }
 .gp-holiday-bar-inner { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px; max-width: 1180px; margin: 0 auto; padding: 12px 20px 14px; }
-.gp-hb-side { display: flex; align-items: flex-end; gap: 6px; flex: 0 0 auto; }
-.gp-hb-right { align-items: center; }
+.gp-hb-side { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
 .gp-hb-art { display: block; flex: none; }
-.gp-hb-turkey { width: 46px; height: 44px; filter: drop-shadow(0 2px 2px rgba(0,0,0,.3)); }
-.gp-hb-leaf { width: 22px; height: 22px; margin-bottom: 2px; transform: rotate(18deg); }
+.gp-hb-stars { width: 36px; height: 36px; color: #FFD56A; }
 .gp-hb-holly { width: 30px; height: 26px; }
 .gp-hb-flake { width: 20px; height: 20px; color: #fff; opacity: .95; }
 .gp-hb-text { flex: 1 1 auto; min-width: 0; text-align: center; font-size: 14px; }
@@ -67,19 +64,6 @@
   100% { transform: translate3d(var(--drift, 20px), 84px, 0) rotate(var(--rot, 200deg)); opacity: 0; }
 }
 
-.gp-hb-turkey { transform-origin: 50% 96%; animation: gpHbWaddle 1.7s ease-in-out infinite; }
-@keyframes gpHbWaddle {
-  0%, 100% { transform: rotate(-6deg) translateY(0); }
-  25%      { transform: rotate(0) translateY(-3px); }
-  50%      { transform: rotate(6deg) translateY(0); }
-  75%      { transform: rotate(0) translateY(-3px); }
-}
-.gp-hb-tail { transform-origin: 24px 29px; animation: gpHbRuffle 1s ease-in-out infinite alternate; }
-@keyframes gpHbRuffle { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
-.gp-hb-pom { transform-box: fill-box; transform-origin: center; animation: gpHbPom .55s ease-in-out infinite alternate; }
-@keyframes gpHbPom { from { transform: translateY(0); } to { transform: translateY(-1.8px); } }
-.gp-hb-leaf { animation: gpHbSway 2.6s ease-in-out infinite alternate; }
-@keyframes gpHbSway { from { transform: rotate(4deg); } to { transform: rotate(34deg); } }
 .gp-hb-holly { transform-origin: 50% 90%; animation: gpHbHolly 2.2s ease-in-out infinite alternate; }
 @keyframes gpHbHolly { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
 .gp-hb-flake { animation: gpHbSpin 9s linear infinite; }
@@ -143,9 +127,6 @@ body.gp-hol-lock { overflow: hidden; }
   .gp-hol-overlay, .gp-hol-dialog { animation: none; }
 }
 
-@media (max-width: 720px) {
-  .gp-hb-leaf { display: none; }
-}
 @media (max-width: 600px) {
   .gp-hb-long { display: none !important; }
   .gp-hb-short { display: inline; }
@@ -154,7 +135,7 @@ body.gp-hol-lock { overflow: hidden; }
   .gp-hb-sub-long { display: none; }
   .gp-hb-sub-short { display: block; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .gp-hb-text strong { line-height: 1.05; }
-  .gp-hb-turkey { width: 38px; height: 36px; }
+  .gp-hb-stars { width: 28px; height: 28px; }
   .gp-hb-text { text-align: left; }
   .gp-hb-text strong { font-size: 15px; }
   .gp-hb-cta { padding: 7px 14px; }
@@ -163,7 +144,6 @@ body.gp-hol-lock { overflow: hidden; }
 }
 @media (max-width: 350px) {
   .gp-hb-sub { display: none; }
-  .gp-hb-turkey { width: 32px; height: 30px; }
   .gp-hb-text strong { font-size: 13px; }
   .gp-hb-cta { padding: 6px 11px; font-size: 12px; }
 }

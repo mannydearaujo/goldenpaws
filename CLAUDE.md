@@ -208,6 +208,9 @@ Site audits clean against the `ai-search-readiness-audit` rubric (Strong band): 
 - **Third pass, same day (Manny supplied the real Google links):** "Read our Google reviews" now points at the Business Profile (`https://share.google/Br8OVCh3pPmbi74hy`) and a new "Leave us a review" link (`https://g.page/r/CTlrtHDVreguEBM/review`, tracked as `review_write_click`) sits in every footer and under the homepage reviews. `sameAs` and `hasMap` in the homepage schema now use `https://g.page/r/CTlrtHDVreguEBM`. Holiday hours added to the homepage schema as `specialOpeningHoursSpecification` (**seasonal: remove it with the other holiday files in January 2027**). The 11 stubs and `404.html` were moved onto the current palette and fonts (navy `#152A4D`, gold `#F7C600`, cream, Baloo 2 + DM Sans, pill buttons); they still use their own small inline `<style>` block rather than `brand.css`.
 - Still open from this audit: prices on the site (skipped at Manny's request) and measured Lighthouse/PageSpeed scores.
 
+**Phase 17 — Christmas and New Year's holiday booking (November 28, 2026).**
+- Updated all 31 holiday banners and both flyer formats for December booking. Christmas week is open December 20 to 24 and closed December 25 and 26. New Year's week is open December 28 to 31. Open days run 8:00 AM to 5:00 PM. The homepage's structured holiday hours and the flyer's alternative text match the December schedule. Holiday CSS is `v=7`, JS is `v=6`, and the flyer URLs use `v=2`. The December flyer has its own session key, `gpHoliday2026:december:<page>`. The January 1 expiry still applies.
+
 ## Outstanding / deferred work
 
 As of 2026-10-14 (updated after the Phase 14 cleanup):

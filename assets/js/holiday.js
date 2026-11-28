@@ -16,11 +16,10 @@
   }
 
   var AUTO_DELAY = 3000; // ms to let the page settle before the flyer pops up
-  var KEY = "gpHoliday2026:" + page;
+  var KEY = "gpHoliday2026:december:" + page;
   var IMG = "/assets/holiday/holiday-schedule-2026";
   var ALT =
-    "Golden Paws Pet Grooming holiday grooming schedule. Plan ahead and book early. " +
-    "Thanksgiving week: open November 23 to 25, 8:00 AM to 5:00 PM. Closed November 26 (Thanksgiving) and November 27 (Black Friday). Open November 28, 8:00 AM to 5:00 PM. " +
+    "Golden Paws Pet Grooming Christmas and New Year's grooming schedule. Book your holiday groom early. " +
     "Christmas week: open December 20 to 24, 8:00 AM to 5:00 PM. Closed December 25 and 26. " +
     "New Year's week: open December 28 to 31, 8:00 AM to 5:00 PM. " +
     "395 Lowell St, Lexington, MA.";
@@ -28,17 +27,13 @@
     '<svg viewBox="0 0 24 24" width="{s}" height="{s}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">' +
     '<path d="M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17M9 4l3 2 3-2M9 20l3-2 3 2"/></svg>';
 
-  /* ---- Festive bar motion: rotating dates + falling leaves (autumn side) and snow (Christmas side) ---- */
+  /* ---- Festive bar motion: rotating dates and falling snow ---- */
   var REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var MSGS = [
-    { l: "Thanksgiving, Christmas and New Year's. Plan ahead and book early!", s: "Book early for holiday spots" },
-    { l: "Thanksgiving week: open 11/23 to 11/25 and 11/28. Closed 11/26 and 11/27.", s: "Thanksgiving: closed 11/26 & 11/27" },
-    { l: "Christmas week: open 12/20 to 12/24. Closed 12/25 and 12/26.", s: "Christmas: closed 12/25 & 12/26" },
-    { l: "New Year's week: open 12/28 to 12/31. Open days run 8:00 AM to 5:00 PM.", s: "New Year's week: open 12/28 to 12/31" }
+    { l: "Book your holiday groom early.", s: "Book your holiday groom early." },
+    { l: "Christmas week: open 12/20 to 12/24. Closed 12/25 and 12/26.", s: "Open 12/20 to 12/24" },
+    { l: "New Year's week: open 12/28 to 12/31. Open days run 8:00 AM to 5:00 PM.", s: "Open 12/28 to 12/31" }
   ];
-  var LEAF =
-    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l2.1 4.3 3.2-1.4-.9 4.6 4.3.9-3.2 3.1 1.9 3.1-4.5-.7L12 22.5l-.6-5.1-4.5.7 1.9-3.1L5.6 11l4.3-.9L9 5.5l3.2 1.4z" fill="{c}"/></svg>';
-  var LEAF_COLORS = ["#E8751A", "#B51F2E", "#F7C600", "#C2641B"];
 
   function initBar(el) {
     if (REDUCED) return;
@@ -46,17 +41,14 @@
     if (fall) {
       for (var n = 0; n < 11; n++) {
         var sp = document.createElement("span");
-        var leaf = n < 6;
-        var size = leaf ? 11 + Math.round(Math.random() * 6) : 8 + Math.round(Math.random() * 7);
+        var size = 8 + Math.round(Math.random() * 7);
         sp.style.width = sp.style.height = size + "px";
-        sp.style.left = (leaf ? 1 + Math.random() * 46 : 50 + Math.random() * 48) + "%";
+        sp.style.left = Math.random() * 98 + "%";
         sp.style.animationDuration = 4.5 + Math.random() * 4 + "s";
         sp.style.animationDelay = "-" + Math.random() * 8 + "s";
         sp.style.setProperty("--drift", Math.round(Math.random() * 50 - 25) + "px");
         sp.style.setProperty("--rot", Math.round(120 + Math.random() * 240) + "deg");
-        sp.innerHTML = leaf
-          ? LEAF.replace("{c}", LEAF_COLORS[n % LEAF_COLORS.length])
-          : FLAKE.replace(/\{s\}/g, size).replace("currentColor", "#fff");
+        sp.innerHTML = FLAKE.replace(/\{s\}/g, size);
         fall.appendChild(sp);
       }
     }
@@ -143,8 +135,8 @@
       '<div class="gp-hol-dialog">' +
         '<button type="button" class="gp-hol-close" aria-label="Close holiday schedule">&times;</button>' +
         '<picture>' +
-          '<source type="image/webp" srcset="' + IMG + '.webp">' +
-          '<img src="' + IMG + '.jpg" width="900" height="1350" alt="' + ALT + '">' +
+          '<source type="image/webp" srcset="' + IMG + '.webp?v=2">' +
+          '<img src="' + IMG + '.jpg?v=2" width="900" height="1125" alt="' + ALT + '">' +
         '</picture>' +
         '<div class="gp-hol-actions">' + (ACTIONS[page] || ACTIONS.home) + '</div>' +
       '</div>';
