@@ -2,6 +2,12 @@
 
 Static HTML marketing site for Golden Paws Pet Grooming (Lexington, MA), deployed via GitHub Pages.
 
+## Current state · December 3, 2026
+
+- The new [Golden Paws Facebook Page](https://www.facebook.com/profile.php?id=61597371472200) and [@goldenpawspet](https://www.instagram.com/goldenpawspet/) are connected in the Golden Paws Pet Grooming Meta portfolio. Manny’s portfolio access and contact email are confirmed. Four content drafts are saved in Meta, and the current portfolio has no ad account attached.
+- Both profiles link to the website homepage. Use [the booking chooser](https://goldenpawspetgrooming.com/book) for direct social booking links so new clients go to Tally intake and returning clients go to MoeGo. A direct booking CTA on either profile is still open.
+- Original social media belongs in the local Photo Drop under `Documents/Golden Paws Instagram Marketing/`. Resolve `VAULT_PATH` from `~/Agentic OS Build/config/os.config` and read `01-projects/golden-paws-website/CURRENT-STATE.md` for the full social setup and `HANDOFF.md` for next steps.
+
 ## Documentation maintenance rule
 
 **Whenever a change is made to this project, update the relevant MD file(s) in the same session** — don't let docs drift from the code:
@@ -213,6 +219,9 @@ Site audits clean against the `ai-search-readiness-audit` rubric (Strong band): 
 
 **Phase 18 — service menu update (November 28, 2026).**
 - Removed the Senior Dog Package and the complimentary Bath & Tidy Trim add-on offer from the public service menu and homepage structured data. Refreshed the homepage and services sitemap dates.
+
+**Phase 19 — Facebook and Instagram setup (December 3, 2026).**
+- Created the new Facebook Page, connected the existing Instagram account, confirmed Manny’s portfolio email, and established the Meta draft queue and local Photo Drop.
 
 ## Outstanding / deferred work
 
