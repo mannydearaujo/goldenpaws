@@ -728,14 +728,14 @@ a.gp-area-pill:hover { background: var(--gp-royal); color: #fff; }
   max-width: 860px;
 }
 .tally-iframe-wrap {
-  min-height: 1120px;
+  min-height: 640px;
   padding: 6px 0 0;
 }
 .tally-iframe-wrap iframe {
   display: block;
   width: 100%;
   border: 0;
-  min-height: 1120px;
+  min-height: 640px;
 }
 .sidebar { display: flex; flex-direction: column; gap: 18px; }
 .sidebar-card { padding: 24px; }
@@ -880,8 +880,6 @@ a.gp-area-pill:hover { background: var(--gp-royal); color: #fff; }
   .booking-choice-copy p { font-size: 15px; margin-bottom: 22px; }
   .intake-section-priority { margin-bottom: 30px; }
   .intake-copy h2 { font-size: 30px; }
-  .tally-iframe-wrap,
-  .tally-iframe-wrap iframe { min-height: 1180px; }
 }
 @media (max-width: 480px) {
   .gp-hero-btns { flex-direction: column; align-items: stretch; }

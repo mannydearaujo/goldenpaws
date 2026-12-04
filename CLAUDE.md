@@ -6,7 +6,13 @@ Static HTML marketing site for Golden Paws Pet Grooming (Lexington, MA), deploye
 
 - The new [Golden Paws Facebook Page](https://www.facebook.com/profile.php?id=61597371472200) and [@goldenpawspet](https://www.instagram.com/goldenpawspet/) are connected in the Golden Paws Pet Grooming Meta portfolio. Manny’s portfolio access and contact email are confirmed. Four content drafts are saved in Meta, and the current portfolio has no ad account attached.
 - Both profiles link to the website homepage. Use [the booking chooser](https://goldenpawspetgrooming.com/book) for direct social booking links so new clients go to Tally intake and returning clients go to MoeGo. A direct booking CTA on either profile is still open.
-- Original social media belongs in the local Photo Drop under `Documents/Golden Paws Instagram Marketing/`. Resolve `VAULT_PATH` from `~/Agentic OS Build/config/os.config` and read `01-projects/golden-paws-website/CURRENT-STATE.md` for the full social setup and `HANDOFF.md` for next steps.
+- Original social media belongs in the local Photo Drop at `/Users/mannydearaujo/Golden Paws Marketing/Photo Drop`. Resolve `VAULT_PATH` from `~/Agentic OS Build/config/os.config` and read `01-projects/golden-paws-website/CURRENT-STATE.md` for the full social setup and `HANDOFF.md` for next steps.
+
+## New-client lead form · December 3, 2026 (branch `claude/short-lead-form`, NOT live)
+
+- New clients now send a four-field request (name, mobile phone, email, dog and service) through the Tally form [Golden Paws New Client Request](https://tally.so/r/o9M1YN). Staff text them first, then send the full intake form from MoeGo. The old 18-question form (`RGgJRQ`) stays published as a fallback.
+- **Do not merge to `main` until:** (1) the new form's redirect on completion is saved as `https://goldenpawspetgrooming.com/book?intake=thanks` (GA4 `new_client_intake_submit` depends on it), (2) its Google Sheets integration is connected and email notifications to the shop are checked, (3) `automation/lead-automations.gs` has the new Sheet ID and is pasted into the live Apps Script project.
+- GA4 event names and `data-track` attributes are unchanged. From the switch date, `new_client_intake_submit` means a short inquiry, so do not compare it directly with earlier figures.
 
 ## Documentation maintenance rule
 
@@ -32,12 +38,12 @@ Static HTML marketing site for Golden Paws Pet Grooming (Lexington, MA), deploye
 
 Plain HTML + one shared stylesheet, no build step, no framework.
 
-- `assets/css/brand.css` — single shared stylesheet (941 lines) loaded with a **cache-busting query string** (`brand.css?v=N`) on every page. **Bump `N` on every edit to brand.css** or browsers (Safari especially) serve stale CSS. Current version: `v=11` (bump to `v=12` on next brand.css edit) on all pages.
+- `assets/css/brand.css` — single shared stylesheet (939 lines) loaded with a **cache-busting query string** (`brand.css?v=N`) on every page. **Bump `N` on every edit to brand.css** or browsers (Safari especially) serve stale CSS. Current version: `v=12` (bump to `v=13` on next brand.css edit) on all pages.
 - `assets/logo/` — SVG logo family.
 - `assets/brand/` — favicons + OG images.
 - `lead-tracking.js` — GA4 event tracking helper, included in `<head>` of every page. Defines `window.gpTrackLead`, also pushes to `dataLayer` for GTM, and loads `gtag.js` directly if not already present. **GA4 events are sent directly via this script's own `gtag()` calls, not through GTM** — GTM (`GTM-PK5D6W8R`) was removed from every page on 2026-11-13 because it had zero tags configured, so don't add GA4 tags in GTM without first removing the direct `gtag()` calls here, or every lead event will double-count.
 - GA4 property: `G-29DBKD0B56`.
-- `automation/lead-automations.gs` — tracked copy of the standalone Apps Script project ("Golden Paws Lead Automations", lives at script.google.com under `goldenpawslexington@gmail.com`) that sends a branded HTML confirmation email to new-client Tally intake submissions. Bound to the intake Google Sheet via `SpreadsheetApp.openById()`, runs on a 10-minute time-based trigger. Apps Script doesn't deploy from git — edit in the Apps Script editor and paste the result back into this file.
+- `automation/lead-automations.gs` — tracked copy of the standalone Apps Script project ("Golden Paws Lead Automations", lives at script.google.com under `goldenpawslexington@gmail.com`) that sends a branded HTML confirmation email to new-client Tally submissions. Reads the form's Google Sheet via `SpreadsheetApp.openById()` and finds the `Name` and `Email` columns by header text, runs on a 10-minute time-based trigger. Apps Script doesn't deploy from git — edit in the Apps Script editor and paste the result back into this file.
 - The full branding-kit folder (`Golden_Paws_Complete_Branding_Logo_Kit/`) and `.claude/` are **gitignored** — local reference only, not deployed.
 
 ## Design system (rebranded June 2026)
@@ -222,6 +228,10 @@ Site audits clean against the `ai-search-readiness-audit` rubric (Strong band): 
 
 **Phase 19 — Facebook and Instagram setup (December 3, 2026).**
 - Created the new Facebook Page, connected the existing Instagram account, confirmed Manny’s portfolio email, and established the Meta draft queue and local Photo Drop.
+
+**Phase 20 — short new-client request form (December 3, 2026, local branch, not live).**
+- Manny reported intakes that never reply to the scheduling text. Replaced the embedded 18-question intake with the four-field Tally form `o9M1YN`; the full intake now comes from MoeGo after contact.
+- Updated wording on `/book`, `/new-client-intake` and `/existing-client-booking` (URLs unchanged), shrank the embed height (`brand.css?v=12`), rewrote the confirmation email, and made the Apps Script look up columns by header. Script logic tested with a mock Sheet; the live script is unchanged.
 
 ## Outstanding / deferred work
 
