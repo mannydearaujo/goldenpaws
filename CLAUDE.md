@@ -8,10 +8,10 @@ Static HTML marketing site for Golden Paws Pet Grooming (Lexington, MA), deploye
 - Both profiles link to the website homepage. Use [the booking chooser](https://goldenpawspetgrooming.com/book) for direct social booking links so new clients go to Tally intake and returning clients go to MoeGo. A direct booking CTA on either profile is still open.
 - Original social media belongs in the local Photo Drop at `/Users/mannydearaujo/Golden Paws Marketing/Photo Drop`. Resolve `VAULT_PATH` from `~/Agentic OS Build/config/os.config` and read `01-projects/golden-paws-website/CURRENT-STATE.md` for the full social setup and `HANDOFF.md` for next steps.
 
-## New-client lead form · December 3, 2026 (branch `claude/short-lead-form`, NOT live)
+## New-client lead form · live since December 3, 2026
 
 - New clients now send a four-field request (name, mobile phone, email, dog and service) through the Tally form [Golden Paws New Client Request](https://tally.so/r/o9M1YN). Staff text them first, then send the full intake form from MoeGo. The old 18-question form (`RGgJRQ`) stays published as a fallback.
-- Tally setup done: redirect to `/book?intake=thanks`, email notifications to the shop, and [response Sheet](https://docs.google.com/spreadsheets/d/17nKL2eX3hmKgdqrSacsJHelRnwFy2vpoT9lIM8RjHLo/edit). **Launch together, on Manny's approval:** merge to `main` and paste `automation/lead-automations.gs` into the live Apps Script (pasting early stops confirmations for the old form), then send one test submission.
+- Setup: redirect to `/book?intake=thanks`, email notifications to the shop, and the [response Sheet](https://docs.google.com/spreadsheets/d/17nKL2eX3hmKgdqrSacsJHelRnwFy2vpoT9lIM8RjHLo/edit). Launched and tested end to end on December 3 (sheet row, shop alert, confirmation email, one `new_client_intake_submit` in the page; GA4 reports not checked). The test row was deleted from the Sheet; the test still exists in Tally and GA4.
 - GA4 event names and `data-track` attributes are unchanged. From the switch date, `new_client_intake_submit` means a short inquiry, so do not compare it directly with earlier figures.
 
 ## Documentation maintenance rule
@@ -61,7 +61,7 @@ Bright/bubbly look:
 
 - `index.html` — homepage
 - `book.html` — booking choice page
-- `new-client-intake.html` — required new-client Tally intake page
+- `new-client-intake.html` — new-client request page (Tally)
 - `existing-client-booking.html` — existing-client MoeGo booking page
 - `services.html` — services hub
 - `breed-grooming.html` — breed-grooming hub (note: **not** `/breeds`)
@@ -229,9 +229,9 @@ Site audits clean against the `ai-search-readiness-audit` rubric (Strong band): 
 **Phase 19 — Facebook and Instagram setup (December 3, 2026).**
 - Created the new Facebook Page, connected the existing Instagram account, confirmed Manny’s portfolio email, and established the Meta draft queue and local Photo Drop.
 
-**Phase 20 — short new-client request form (December 3, 2026, local branch, not live).**
+**Phase 20 — short new-client request form (December 3, 2026, live, `c55d4d2`).**
 - Manny reported intakes that never reply to the scheduling text. Replaced the embedded 18-question intake with the four-field Tally form `o9M1YN`; the full intake now comes from MoeGo after contact.
-- Updated wording on `/book`, `/new-client-intake` and `/existing-client-booking` (URLs unchanged), shrank the embed height (`brand.css?v=12`), rewrote the confirmation email, and made the Apps Script look up columns by header. Script logic tested with a mock Sheet; the live script is unchanged.
+- Updated wording on `/book`, `/new-client-intake` and `/existing-client-booking` (URLs unchanged), shrank the embed height (`brand.css?v=12`), rewrote the confirmation email, and made the Apps Script look up columns by header. Script logic tested with a mock Sheet, then pasted into the live Apps Script project and verified.
 
 ## Outstanding / deferred work
 
@@ -242,11 +242,11 @@ As of 2026-10-14 (updated after the Phase 14 cleanup):
 - **GBP booking link: done by Manny, verified 2026-10-14** — set to `https://goldenpawspetgrooming.com/book` (the Bookings list truncates it to the bare domain, so check the edit field, not the summary). Two things to watch: the public knowledge panel still shows only Website / Directions / Save / Share / Call, so the booking action had not propagated to customers at time of check; and GBP Bookings had recorded 0 for 5.5 months, so re-read that metric in ~2 weeks to confirm it is now registering.
 - **Complete the Google Business Profile** — Google still flags it incomplete, and completeness feeds local ranking on the surface actually doing the work.
 - **Paid search stays deferred** per the 2026-09-05 business read (fix retention and ticket before buying traffic), and the Phase 13 data supports waiting: the funnel's discovery problem is a reputation problem, not a traffic problem.
-- **Tally Pro for one month as a diagnostic:** intake converts 13.9% (201 visits → 28 submissions, 18s median visit) and the question-level drop-off report that would name the losing field is Pro-gated. Still undiagnosed.
+- Watch the short form: count requests that reply and book, not only submissions. The old 13.9% intake conversion figure applies to the retired 18-question form.
 - Do not invest further in internal linking for the town pages — but note the Phase 11 "it failed" verdict was premature; see Phase 13. The pages still do not rank for their own town queries.
 - Review and approve the first-round A-frame, feather-flag, and business-card proofs. Supply the chosen A-frame and feather-flag vendor templates before sending either sign to print.
 - GBP posts/photos/Q&A naming Arlington/Bedford/Burlington/Medford/Watertown, plus directory citations (Yelp, Nextdoor, Bing Places). Claude can draft; publishing needs Manny's GBP login. Phase 13 raised the priority of everything GBP-side: that profile, not the website, is the channel.
-- Live Apps Script and the tracked copy are in sync as of 2026-10-14. The live project has no docstring header, so it equals this repo's file with the leading `/** … */` block stripped; that normalised form hashes to `515107ec140687c887299327cd4fd02bc369b1fa6571f801dc4a0a7b029c5346` (6,699 bytes, 147 lines). Compare against that before assuming drift.
+- Live Apps Script and the tracked copy are in sync as of 2026-12-03. The live project has no docstring header, so it equals this repo's file with the leading `/** … */` block stripped; that form hashes to `a7523fa1d8b4dc20401604a0efaa10cc2b73547932e1b99365a538b9f11b8ffd`. Compare against that before assuming drift.
 - Logo rebuild (remaining Phase 10 debt, `#222222` now closed): rebuild `assets/logo/*.svg` from the shipped site lockup — symmetric paw, no flank rules, wordmark outlined. Phase 14 worked out the specifics: the missing toe mirrors to `cx=268, cy=88, rotate(32)`, the 390-wide paw icons need a wider canvas, and the horizontal lockups need the wordmark repositioned (its right flank rule already strikes through the final “G”). Best done through the Phase 12 build pipeline, which already renders a correct paw, rather than by editing the legacy files. Retire the old business-card starter once the Phase 12 card is approved.
 - Same-day appointment reminders are **not built**. The Tally intake Sheet has no confirmed-appointment-date column (only a free-text "preferred days/timeframes" field), and actual appointments live in MoeGo, not the Sheet. Needs explicit scoping (e.g. add a staff-filled appointment-date column, or build against the MoeGo API once a key is obtained) before automating.
 - MoeGo API integration is unstarted — would need an API key from MoeGo's Customer Success team first.
