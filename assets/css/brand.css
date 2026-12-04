@@ -380,6 +380,10 @@ a.gp-area-pill:hover { background: var(--gp-royal); color: #fff; }
 .gp-page li { margin-bottom: 7px; }
 .gp-page a { color: var(--gp-royal); font-weight: 700; text-underline-offset: 3px; }
 .gp-page a:hover { color: var(--gp-crimson); }
+/* Buttons inside page copy keep their own colors (the link rule above would otherwise turn royal buttons royal-on-royal). */
+.gp-page a.gp-btn { text-decoration: none; }
+.gp-page a.gp-btn-royal, .gp-page a.gp-btn-royal:hover { color: #fff; }
+.gp-page a.gp-btn-outline, .gp-page a.gp-btn-outline:hover { color: var(--gp-crimson); }
 
 .gp-cta-strip {
   width: calc(100% - 40px);
