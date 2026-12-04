@@ -38,7 +38,7 @@ Static HTML marketing site for Golden Paws Pet Grooming (Lexington, MA), deploye
 
 Plain HTML + one shared stylesheet, no build step, no framework.
 
-- `assets/css/brand.css` — single shared stylesheet (939 lines) loaded with a **cache-busting query string** (`brand.css?v=N`) on every page. **Bump `N` on every edit to brand.css** or browsers (Safari especially) serve stale CSS. Current version: `v=12` (bump to `v=13` on next brand.css edit) on all pages.
+- `assets/css/brand.css` — single shared stylesheet (939 lines) loaded with a **cache-busting query string** (`brand.css?v=N`) on every page. **Bump `N` on every edit to brand.css** or browsers (Safari especially) serve stale CSS. Current version: `v=13` (bump to `v=14` on next brand.css edit) on all pages.
 - `assets/logo/` — SVG logo family.
 - `assets/brand/` — favicons + OG images.
 - `lead-tracking.js` — GA4 event tracking helper, included in `<head>` of every page. Defines `window.gpTrackLead`, also pushes to `dataLayer` for GTM, and loads `gtag.js` directly if not already present. **GA4 events are sent directly via this script's own `gtag()` calls, not through GTM** — GTM (`GTM-PK5D6W8R`) was removed from every page on 2026-11-13 because it had zero tags configured, so don't add GA4 tags in GTM without first removing the direct `gtag()` calls here, or every lead event will double-count.
@@ -232,6 +232,11 @@ Site audits clean against the `ai-search-readiness-audit` rubric (Strong band): 
 **Phase 20 — short new-client request form (December 3, 2026, live, `c55d4d2`).**
 - Manny reported intakes that never reply to the scheduling text. Replaced the embedded 18-question intake with the four-field Tally form `o9M1YN`; the full intake now comes from MoeGo after contact.
 - Updated wording on `/book`, `/new-client-intake` and `/existing-client-booking` (URLs unchanged), shrank the embed height (`brand.css?v=12`), rewrote the confirmation email, and made the Apps Script look up columns by header. Script logic tested with a mock Sheet, then pasted into the live Apps Script project and verified.
+
+**Phase 21 — Burlington page for clients leaving a closing competitor (December 4, 2026).**
+- Manny heard from client calls that a nearby Burlington groomer is closing (not public yet). Search Console, 90 days: "dog grooming burlington" 147 impressions at position 35, 0 clicks. Rule kept: the competitor is never named on the site, and no offer or membership wording was added.
+- `dog-grooming-burlington-ma.html`: title "Burlington, MA Dog Grooming | Golden Paws Pet Grooming", new description and H1, a "Looking for a new groomer in Burlington?" section with request and call buttons, a bath and brush-out line, and a "taking new clients" FAQ (JSON-LD synced). Homepage `reviewCount` updated to 125 (rating still 4.6).
+- `brand.css?v=13`: buttons placed inside `.gp-page` copy keep their own colors; the `.gp-page a` link rule had made royal buttons royal-on-royal.
 
 ## Outstanding / deferred work
 
