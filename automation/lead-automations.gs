@@ -13,7 +13,7 @@
  * timestamp, sends a branded HTML confirmation email from the Golden Paws
  * Gmail account, and marks the row so it never double-sends.
  *
- * Columns are found by their header text (NAME_HEADER, EMAIL_HEADER,
+ * Columns are found by their header text (NAME_HEADERS, EMAIL_HEADER,
  * CONFIRMATION_HEADER), so reordering columns does not break it. Renaming
  * a form question does: update the constant to match.
  *
@@ -22,17 +22,19 @@
  * are stamped but not emailed.
  *
  * Setup:
- *   1. Set SHEET_ID to the new form's response Sheet (the long ID in its URL).
+ *   1. SHEET_ID is the response Sheet of the new form (the long ID in its URL).
  *   2. Run `createTrigger` once to install the 10-minute trigger (it also
  *      clears any duplicate).
  *   3. Authorize Gmail + Sheets access when prompted (signed in as
  *      goldenpawslexington@gmail.com).
  */
 
-const SHEET_ID = 'REPLACE_WITH_NEW_SHEET_ID';
+const SHEET_ID = '17nKL2eX3hmKgdqrSacsJHelRnwFy2vpoT9lIM8RjHLo';
 const SHEET_NAME = 'Sheet1';
 // Header text in row 1. These must match the Tally question titles.
-const NAME_HEADER = 'Name';
+// The sheet was created while the question was called "Name"; it is now "Full Name".
+// Both are accepted, in case Tally keeps the old header or adds a new column.
+const NAME_HEADERS = ['Full Name', 'Name'];
 const EMAIL_HEADER = 'Email';
 const CONFIRMATION_HEADER = 'Confirmation Sent'; // added by ensureColumns_
 const BUSINESS_NAME = 'Golden Paws Pet Grooming';
@@ -59,12 +61,12 @@ function ensureColumns_(sheet) {
   const find = function (title) { return header.indexOf(title.toLowerCase()); };
 
   const cols = {
-    name: find(NAME_HEADER),
+    names: NAME_HEADERS.map(find).filter(function (i) { return i >= 0; }),
     email: find(EMAIL_HEADER),
     confirmation: find(CONFIRMATION_HEADER)
   };
-  if (cols.name < 0 || cols.email < 0) {
-    throw new Error('Sheet is missing the "' + NAME_HEADER + '" or "' + EMAIL_HEADER + '" column');
+  if (!cols.names.length || cols.email < 0) {
+    throw new Error('Sheet is missing a name column or the "' + EMAIL_HEADER + '" column');
   }
   if (cols.confirmation < 0) {
     cols.confirmation = header.length;
@@ -163,7 +165,10 @@ function sendNewClientConfirmations() {
       return;
     }
 
-    const firstName = String(row[cols.name] || '').trim().split(/\s+/)[0] || 'there';
+    const fullName = cols.names
+      .map(function (c) { return String(row[c] || '').trim(); })
+      .filter(Boolean)[0] || '';
+    const firstName = fullName.split(/\s+/)[0] || 'there';
 
     const subject = 'We got your request, ' + firstName + '! - ' + BUSINESS_NAME;
     const plainBody = buildConfirmationPlainText_(firstName);

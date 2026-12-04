@@ -11,7 +11,7 @@ Static HTML marketing site for Golden Paws Pet Grooming (Lexington, MA), deploye
 ## New-client lead form · December 3, 2026 (branch `claude/short-lead-form`, NOT live)
 
 - New clients now send a four-field request (name, mobile phone, email, dog and service) through the Tally form [Golden Paws New Client Request](https://tally.so/r/o9M1YN). Staff text them first, then send the full intake form from MoeGo. The old 18-question form (`RGgJRQ`) stays published as a fallback.
-- **Do not merge to `main` until:** (1) the new form's redirect on completion is saved as `https://goldenpawspetgrooming.com/book?intake=thanks` (GA4 `new_client_intake_submit` depends on it), (2) its Google Sheets integration is connected and email notifications to the shop are checked, (3) `automation/lead-automations.gs` has the new Sheet ID and is pasted into the live Apps Script project.
+- Tally setup done: redirect to `/book?intake=thanks`, email notifications to the shop, and [response Sheet](https://docs.google.com/spreadsheets/d/17nKL2eX3hmKgdqrSacsJHelRnwFy2vpoT9lIM8RjHLo/edit). **Launch together, on Manny's approval:** merge to `main` and paste `automation/lead-automations.gs` into the live Apps Script (pasting early stops confirmations for the old form), then send one test submission.
 - GA4 event names and `data-track` attributes are unchanged. From the switch date, `new_client_intake_submit` means a short inquiry, so do not compare it directly with earlier figures.
 
 ## Documentation maintenance rule
@@ -43,7 +43,7 @@ Plain HTML + one shared stylesheet, no build step, no framework.
 - `assets/brand/` — favicons + OG images.
 - `lead-tracking.js` — GA4 event tracking helper, included in `<head>` of every page. Defines `window.gpTrackLead`, also pushes to `dataLayer` for GTM, and loads `gtag.js` directly if not already present. **GA4 events are sent directly via this script's own `gtag()` calls, not through GTM** — GTM (`GTM-PK5D6W8R`) was removed from every page on 2026-11-13 because it had zero tags configured, so don't add GA4 tags in GTM without first removing the direct `gtag()` calls here, or every lead event will double-count.
 - GA4 property: `G-29DBKD0B56`.
-- `automation/lead-automations.gs` — tracked copy of the standalone Apps Script project ("Golden Paws Lead Automations", lives at script.google.com under `goldenpawslexington@gmail.com`) that sends a branded HTML confirmation email to new-client Tally submissions. Reads the form's Google Sheet via `SpreadsheetApp.openById()` and finds the `Name` and `Email` columns by header text, runs on a 10-minute time-based trigger. Apps Script doesn't deploy from git — edit in the Apps Script editor and paste the result back into this file.
+- `automation/lead-automations.gs` — tracked copy of the standalone Apps Script project ("Golden Paws Lead Automations", lives at script.google.com under `goldenpawslexington@gmail.com`) that sends a branded HTML confirmation email to new-client Tally submissions. Reads the form's Google Sheet via `SpreadsheetApp.openById()` and finds the `Full Name`/`Name` and `Email` columns by header text, runs on a 10-minute time-based trigger. Apps Script doesn't deploy from git — edit in the Apps Script editor and paste the result back into this file.
 - The full branding-kit folder (`Golden_Paws_Complete_Branding_Logo_Kit/`) and `.claude/` are **gitignored** — local reference only, not deployed.
 
 ## Design system (rebranded June 2026)
