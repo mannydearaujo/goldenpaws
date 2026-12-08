@@ -158,7 +158,7 @@
     </div>
   </header>
 
-  <section class="booking-hero">
+  <section class="booking-hero booking-hero-compact">
     <span class="gp-bubble" style="width:120px;height:120px;background:var(--gp-sky);opacity:.12;left:-34px;top:28px;"></span>
     <span class="gp-bubble" style="width:70px;height:70px;background:var(--gp-gold);opacity:.18;right:10%;top:22px;"></span>
     <span class="gp-bubble" style="width:18px;height:18px;background:var(--gp-crimson);opacity:.75;left:44%;bottom:36px;"></span>
@@ -168,13 +168,8 @@
           <div class="eyebrow">Golden Paws Pet Grooming</div>
           <h1>Existing Client Booking</h1>
           <div class="gold-rule"></div>
-          <p>If your dog has already visited Golden Paws and is in our system, use MoeGo below to book online. New clients should send a request first.</p>
-          <div class="booking-hero-actions">
-            <a href="/new-client-intake" class="gp-btn gp-btn-royal" data-track="new_client_intake_open" data-track-label="book hero new client intake">New client request</a>
-            <a href="#existing-client-booking" class="gp-btn gp-btn-gold" data-track="booking_embed_interaction" data-track-label="book hero existing client">Existing client booking</a>
-            <a href="tel:7812749144" class="gp-btn gp-btn-outline" data-track="phone_tap" data-track-label="book hero phone">Call (781) 274-9144</a>
-            <a href="sms:7812749144" class="gp-btn gp-btn-outline" data-track="sms_tap" data-track-label="book hero sms">Text us</a>
-          </div>
+          <p>Your dog has visited us before? Book online below.</p>
+          <p class="booking-hero-links">First visit? <a href="/new-client-intake" data-track="new_client_intake_open" data-track-label="book hero new client intake">Send a request</a> or <a href="tel:7812749144" data-track="phone_tap" data-track-label="book hero phone">call (781) 274-9144</a>.</p>
         </div>
         <div class="booking-hero-visual" aria-hidden="true">
           <span class="gp-bubble" style="width:42px;height:42px;background:var(--gp-sky);left:18px;top:24px;"></span>
@@ -187,41 +182,9 @@
     </div>
   </section>
 
-  <div class="info-bar">
-    <div class="container">
-      <div class="info-bar-inner">
-        <div class="info-item">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-          <span>Tue - Sat: 8:00 AM - 4:00 PM</span>
-        </div>
-        <div class="info-item">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          <span>395 Lowell St, Lexington, MA</span>
-        </div>
-        <div class="info-item">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.26h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.75a16 16 0 0 0 8 8l1.56-1.56a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 24 17z"/></svg>
-          <span>Call or Text: (781) 274-9144</span>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <!-- ── Main Content ────────────────────────────── -->
   <main id="main" class="booking-main">
     <div class="container">
-      <div class="booking-paths" aria-label="Choose your booking path">
-        <a href="/new-client-intake" class="booking-path-card booking-path-primary" data-track="new_client_intake_open" data-track-label="choose new client intake">
-          <span class="booking-path-kicker">New client</span>
-          <strong>Send a request</strong>
-          <span>For pets who have not visited Golden Paws before. Send your name, phone, email, and a few words about your dog.</span>
-        </a>
-        <a href="#existing-client-booking" class="booking-path-card" data-track="booking_embed_interaction" data-track-label="choose existing client booking">
-          <span class="booking-path-kicker">Existing client</span>
-          <strong>Book in MoeGo</strong>
-          <span>Use this only if your pet is already in our system.</span>
-        </a>
-      </div>
-
       <div class="booking-layout">
 
         <!-- MoeGo Booking Iframe -->
@@ -230,17 +193,12 @@
             <div class="status-dot"></div>
             <span>Existing Clients Only, Powered by MoeGo</span>
           </div>
-          <div class="existing-client-note">
-            <strong>Already visited Golden Paws?</strong>
-            <span>Use the scheduler below if your pet is already in our system. If this is your first visit, please use the new-client request page instead.</span>
-          </div>
           <div class="booking-iframe-wrap">
             <iframe
               id="booking-iframe"
               src="https://booking.moego.pet/ol/GoldenPawsPetGroomingInc/book?utm_medium=embed"
               title="Online booking for Golden Paws Pet Grooming"
               allowfullscreen
-              loading="lazy"
             ></iframe>
           </div>
         </div>
@@ -322,6 +280,25 @@
       </div>
     </div>
   </main>
+
+  <div class="info-bar">
+    <div class="container">
+      <div class="info-bar-inner">
+        <div class="info-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>Tue - Sat: 8:00 AM - 4:00 PM</span>
+        </div>
+        <div class="info-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>395 Lowell St, Lexington, MA</span>
+        </div>
+        <div class="info-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.26h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.75a16 16 0 0 0 8 8l1.56-1.56a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 24 17z"/></svg>
+          <span>Call or Text: (781) 274-9144</span>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <footer class="gp-footer">
     <div class="container">
