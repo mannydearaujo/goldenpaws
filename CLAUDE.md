@@ -38,7 +38,7 @@ Static HTML marketing site for Golden Paws Pet Grooming (Lexington, MA), deploye
 
 Plain HTML + one shared stylesheet, no build step, no framework.
 
-- `assets/css/brand.css` — single shared stylesheet (968 lines) loaded with a **cache-busting query string** (`brand.css?v=N`) on every page. **Bump `N` on every edit to brand.css** or browsers (Safari especially) serve stale CSS. Current version: `v=18` (bump to `v=19` on next brand.css edit) on all pages.
+- `assets/css/brand.css` — single shared stylesheet (980 lines) loaded with a **cache-busting query string** (`brand.css?v=N`) on every page. **Bump `N` on every edit to brand.css** or browsers (Safari especially) serve stale CSS. Current version: `v=19` (bump to `v=20` on next brand.css edit) on all pages.
 - `assets/logo/` — SVG logo family.
 - `assets/brand/` — favicons + OG images.
 - `lead-tracking.js` — GA4 event tracking helper, included in `<head>` of every page. Defines `window.gpTrackLead`, also pushes to `dataLayer` for GTM, and loads `gtag.js` directly if not already present. **GA4 events are sent directly via this script's own `gtag()` calls, not through GTM** — GTM (`GTM-PK5D6W8R`) was removed from every page on 2026-11-13 because it had zero tags configured, so don't add GA4 tags in GTM without first removing the direct `gtag()` calls here, or every lead event will double-count.
@@ -252,6 +252,13 @@ Site audits clean against the `ai-search-readiness-audit` rubric (Strong band): 
 - The hero links to `/#gallery`. The gallery opens with the most recent upload, supports swiping and keyboard navigation, and links directly to the new-client request. Frames follow each portrait’s proportions edge to edge, with dimensions reserved before loading. Initial selection has nine dog-only Photo Drop portraits and two earlier website photos.
 - Add an approved dog portrait on the Mac with `python3 automation/gallery.py --add "/path/to/portrait.jpg" --alt "Describe the dog and visible cut."` (Python 3 and FFmpeg required). The importer uses Finder Date Added in the source folder and writes a metadata-stripped WebP. To specify a known upload time, pass `--uploaded-at` with a timezone-aware ISO timestamp. The two existing website photos use their first WebP commit dates.
 - The private catalog is `automation/gallery.json`. Edit its descriptions or remove an entry, then run `python3 automation/gallery.py` to sort it and regenerate the static homepage markup. When retiring a gallery-only photo, remove its unused WebP as well. Homepage-only styles and controls live in `assets/css/gallery.css` and `assets/js/gallery.js`.
+
+**Phase 24 — booking actions on the first desktop screen (December 8, 2026).**
+- Measured every indexable page at 1280x720, 1024x768, 1440x900 and 375x812, with the holiday bar showing. All town, service, breed and hub pages already had their booking buttons on the first desktop screen (373 to 495px at 1280x720), and the 404 and stub pages show Book in their header. Four pages did not on a 1280x720 laptop: the homepage Book button (733px), the `/book` Existing client card, the new-client form (771px) and the MoeGo scheduler (610px).
+- Homepage, desktop only (`min-width: 861px`): less top padding and a wider headline column (`.gp-hero-text` flex 1.4, `.gp-hero-art` flex 1, intro up to 600px wide). Book / Call / Text now sit at 627px on 1280x720, 699px on 1024x768 and 627px on 1440x900, with the "See our grooming photos" gallery link just below. Phones unchanged (Book at 687px).
+- Booking pages (`.booking-hero-compact`): headline up to 40px, photo 170px, tighter padding, and 32px above the main card. Booking path cards are a little shorter (`min-height: 190px`). On 1280x720 both `/book` cards now fit at 454 to 648px and the MoeGo scheduler starts at 518px.
+- `new-client-intake.html`: removed the "New clients only" eyebrow and the "Tell Us About Your Dog" H2 above the form (both repeated the hero); the section is now labelled "New client request form" and keeps the vaccine line. The form now starts at 602px on 1280x720 (Full Name visible) and 674px on a 375px phone, above the fixed bar (was 798px).
+- `brand.css?v=19`.
 
 ## Outstanding / deferred work
 
