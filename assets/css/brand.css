@@ -509,6 +509,18 @@ a.gp-area-pill:hover { background: var(--gp-royal); color: #fff; }
   object-fit: cover;
   object-position: center 28%;
 }
+/* New-client page: short hero so the request form sits near the top on phones. */
+.booking-hero-compact { padding: 36px 0 30px; }
+.booking-hero p.booking-hero-links {
+  margin-top: 14px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.booking-hero-links a {
+  color: var(--gp-royal);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .info-bar {
   background: var(--gp-gold);
   border-radius: 28px;
@@ -825,6 +837,7 @@ a.gp-area-pill:hover { background: var(--gp-royal); color: #fff; }
   .booking-hero .gold-rule { margin-left: auto; margin-right: auto; }
   .booking-hero-actions { justify-content: center; }
   .booking-paths { grid-template-columns: 1fr; }
+  .booking-hero-compact .booking-hero-visual { display: none; }
   .booking-layout { grid-template-columns: 1fr; }
   .sidebar { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   .gp-nav-toggle { display: inline-flex; }
@@ -862,6 +875,10 @@ a.gp-area-pill:hover { background: var(--gp-royal); color: #fff; }
   }
   .gp-page { padding: 42px 0 52px; }
   .booking-hero { padding: 34px 0 30px; }
+  .booking-hero-compact { padding: 26px 0 22px; }
+  .booking-hero-compact .eyebrow { margin-bottom: 10px; }
+  .booking-hero-compact .gold-rule { margin: 10px auto 12px; }
+  .booking-hero-compact p { font-size: 15px; }
   .booking-hero-photo { width: 220px; height: 220px; }
   .booking-hero-actions {
     display: grid;

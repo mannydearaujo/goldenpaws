@@ -40,7 +40,7 @@ This file mirrors `CLAUDE.md` for Codex/agent workflows. Keep both files aligned
 
 Plain HTML + one shared stylesheet, no build step, no framework.
 
-- `assets/css/brand.css` — single shared stylesheet (939 lines) loaded with a **cache-busting query string** (`brand.css?v=N`) on every page. **Bump `N` on every edit to brand.css** or browsers (Safari especially) serve stale CSS. Current version: `v=13` (bump to `v=14` on next brand.css edit) on all pages.
+- `assets/css/brand.css` — single shared stylesheet (960 lines) loaded with a **cache-busting query string** (`brand.css?v=N`) on every page. **Bump `N` on every edit to brand.css** or browsers (Safari especially) serve stale CSS. Current version: `v=14` (bump to `v=15` on next brand.css edit) on all pages.
 - `assets/logo/` — SVG logo family.
 - `assets/brand/` — favicons + OG images.
 - `lead-tracking.js` — GA4 event tracking helper, included in `<head>` of every page. Defines `window.gpTrackLead`, also pushes to `dataLayer` for GTM, and loads `gtag.js` directly if not already present. **GA4 events are sent directly via this script's own `gtag()` calls, not through GTM** — GTM (`GTM-PK5D6W8R`) was removed from every page on 2026-11-13 because it had zero tags configured, so don't add GA4 tags in GTM without first removing the direct `gtag()` calls here, or every lead event will double-count.
@@ -239,6 +239,10 @@ Site audits clean against the `ai-search-readiness-audit` rubric (Strong band): 
 - Manny heard from client calls that a nearby Burlington groomer is closing (not public yet). Search Console, 90 days: "dog grooming burlington" 147 impressions at position 35, 0 clicks. Rule kept: the competitor is never named on the site, and no offer or membership wording was added.
 - `dog-grooming-burlington-ma.html`: title "Burlington, MA Dog Grooming | Golden Paws Pet Grooming", new description and H1, a "Looking for a new groomer in Burlington?" section with request and call buttons, a bath and brush-out line, and a "taking new clients" FAQ (JSON-LD synced). Homepage `reviewCount` updated to 125 (rating still 4.6).
 - `brand.css?v=13`: buttons placed inside `.gp-page` copy keep their own colors; the `.gp-page a` link rule had made royal buttons royal-on-royal.
+
+**Phase 22 — new-client form moved near the top on phones (December 8, 2026).**
+- Audit after no real requests since the Dec 3 launch: nothing broken. The form is open, renders on mobile, and both tests reached Tally. Only about 2 real visitors reached the form from Dec 4 to 7 (normal is about 20 intake page views a week). The old form had no entries after Dec 3, so no outside link still points at it. The `new_client_intake_embed_load` count is not doubled: `gpTrackLead` writes one `dataLayer` object and one `gtag` call, and GA4 receives only the `gtag` event.
+- On phones the form started about 2,100px down the page. `new-client-intake.html` now has a short hero (`.booking-hero-compact`, photo hidden under 860px, the four buttons replaced by an "Already a client? Book online or call" line), no duplicate booking-path cards, a one-line intro above the form, and the hours/address bar moved below the form. The form now starts at about 800px on a 375px-wide phone and 770px on desktop. `brand.css?v=14`.
 
 ## Outstanding / deferred work
 
