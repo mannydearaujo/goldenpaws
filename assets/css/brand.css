@@ -191,6 +191,13 @@ a { text-decoration: none; color: inherit; }
   box-shadow: var(--gp-shadow);
 }
 .gp-hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 28%; }
+/* Homepage on desktop: wider headline column and less top padding so Book Appointment shows on a laptop screen. */
+@media (min-width: 861px) {
+  .gp-hero { padding: 40px 0 56px; }
+  .gp-hero-text { flex: 1.4 1 0; min-width: 0; }
+  .gp-hero-text p { max-width: 600px; margin-bottom: 22px; }
+  .gp-hero-art { flex: 1 1 0; min-width: 0; }
+}
 /* ---- Stats bar ------------------------------------------------ */
 .gp-stats { background: var(--gp-gold); padding: 22px 0; }
 .gp-stats-inner { display: flex; flex-wrap: wrap; justify-content: space-around; gap: 16px; }
@@ -513,7 +520,12 @@ a.gp-area-pill:hover { background: var(--gp-royal); color: #fff; }
   object-position: center 28%;
 }
 /* New-client page: short hero so the request form sits near the top on phones. */
-.booking-hero-compact { padding: 36px 0 30px; }
+.booking-hero-compact { padding: 28px 0 24px; }
+/* Booking pages on desktop: smaller photo and headline so the cards, form and scheduler start on the first laptop screen. */
+.booking-hero-compact h1 { font-size: clamp(32px, 3.6vw, 40px); }
+.booking-hero-compact .booking-hero-visual { flex-basis: 200px; }
+.booking-hero-compact .booking-hero-photo { width: 170px; height: 170px; border-width: 8px; }
+.booking-hero-compact + .booking-main { padding-top: 32px; }
 .booking-hero p.booking-hero-links {
   margin-top: 14px;
   font-size: 15px;
@@ -581,8 +593,8 @@ a.gp-area-pill:hover { background: var(--gp-royal); color: #fff; }
   display: flex;
   flex-direction: column;
   gap: 14px;
-  min-height: 220px;
-  padding: 34px 36px;
+  min-height: 190px;
+  padding: 28px 32px;
   border: 1px solid var(--gp-border);
   border-radius: var(--gp-r-card);
   background: var(--gp-cream);
