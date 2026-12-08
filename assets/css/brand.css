@@ -384,6 +384,9 @@ a.gp-area-pill:hover { background: var(--gp-royal); color: #fff; }
 .gp-page a.gp-btn { text-decoration: none; }
 .gp-page a.gp-btn-royal, .gp-page a.gp-btn-royal:hover { color: #fff; }
 .gp-page a.gp-btn-outline, .gp-page a.gp-btn-outline:hover { color: var(--gp-crimson); }
+.gp-page a.gp-btn-gold, .gp-page a.gp-btn-gold:hover { color: #152A4D; }
+/* Town pages: booking buttons right under the H1, so phones see them on the first screen. */
+.gp-town-cta { margin: 18px 0 24px; }
 
 .gp-cta-strip {
   width: calc(100% - 40px);
