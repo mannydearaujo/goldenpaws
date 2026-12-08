@@ -164,6 +164,8 @@
     gtag('js', new Date());
     gtag('config', 'G-29DBKD0B56');
   </script>
+  <link rel="stylesheet" href="/assets/css/gallery.css?v=2" />
+  <script defer src="/assets/js/gallery.js?v=1"></script>
   <script defer src="/lead-tracking.js"></script>
   <script defer src="/assets/js/holiday.js?v=6" data-page="home"></script>
 </head>
@@ -243,6 +245,7 @@
               <a href="sms:7812749144" class="gp-btn gp-btn-outline" data-track="sms_tap" data-track-label="hero text">Text us</a>
             </div>
           </div>
+          <a class="gp-gallery-jump" href="#gallery">See our grooming photos</a>
           <div class="gp-hero-trust">
             <span class="gp-chip"><b style="color:#8A6400">4.6 ★</b> Google rating</span>
             <span class="gp-chip"><b style="color:var(--gp-royal)">5,000+</b> happy pets</span>
@@ -358,25 +361,34 @@
   </section>
 
   <!-- ============ GALLERY ============ -->
-  <section class="gp-section gp-section-sky" id="gallery">
+  <section class="gp-section gp-section-sky" id="gallery" aria-labelledby="gallery-heading">
     <div class="container">
       <div class="gp-shead">
-        <span class="gp-eyebrow">Transformations</span>
-        <h2>See the <em>Golden Paws</em> difference</h2>
-        <p>Real pets, real results.</p>
+        <h2 id="gallery-heading">Fresh from the <em>grooming table</em></h2>
+        <p>See the coats and cuts that come through our Lexington salon.</p>
       </div>
-      <div class="gp-gallery">
-        <div class="gp-frame"><img loading="lazy" decoding="async" src="/assets/photos/DSC08751.webp" alt="Freshly groomed dog at Golden Paws Pet Grooming in Lexington MA" width="640" height="1138" /></div>
-        <div class="gp-frame"><img loading="lazy" decoding="async" src="/assets/photos/DSC08679.webp" alt="Professional dog grooming result at Golden Paws Lexington" width="640" height="1138" /></div>
-        <div class="gp-frame"><img loading="lazy" decoding="async" src="/assets/photos/DSC08970.webp" alt="Happy groomed dog at Golden Paws grooming salon" width="640" height="1166" /></div>
-        <div class="gp-frame"><img loading="lazy" decoding="async" src="/assets/photos/DSC08845.webp" alt="Dog after full wash and cut at Golden Paws Lexington MA" width="640" height="1138" /></div>
-        <div class="gp-frame"><img loading="lazy" decoding="async" src="/assets/photos/DSC08792.webp" alt="Dog grooming transformation at Golden Paws in Lexington, MA" width="640" height="915" /></div>
-        <div class="gp-frame"><img loading="lazy" decoding="async" src="/assets/photos/DSC08698.webp" alt="Breed-standard cut by Golden Paws professional groomers" width="640" height="1138" /></div>
-        <div class="gp-frame"><img loading="lazy" decoding="async" src="/assets/photos/DSC08708.webp" alt="Beautifully groomed dog ready for pickup at Golden Paws" width="640" height="1138" /></div>
-        <div class="gp-frame"><img loading="lazy" decoding="async" src="/assets/photos/DSC08806.webp" alt="Golden Paws dog grooming result, Lexington Massachusetts" width="640" height="960" /></div>
+      <ul class="gp-photo-track" id="grooming-photos" aria-label="Grooming photos, newest uploads first" tabindex="0">
+        <!-- gallery photos start -->
+        <li><img loading="lazy" decoding="async" src="/assets/photos/gallery/IMG_1661.webp" alt="Two fluffy dogs sitting together, one sable and one cream, wearing leaf-print bandanas." width="863" height="1150" /></li>
+        <li><img loading="lazy" decoding="async" src="/assets/photos/gallery/DSC08841.webp" alt="Brown and white dog lying with front paws crossed on the salon floor." width="571" height="1150" /></li>
+        <li><img loading="lazy" decoding="async" src="/assets/photos/gallery/DSC08703.webp" alt="Dark curly-coated dog wearing a pink and yellow patterned bandana." width="647" height="1150" /></li>
+        <li><img loading="lazy" decoding="async" src="/assets/photos/gallery/IMG_8144.webp" alt="Black and tan dog with neatly trimmed eyebrows looking up at the camera." width="647" height="1150" /></li>
+        <li><img loading="lazy" decoding="async" src="/assets/photos/gallery/IMG_8326.webp" alt="Small cream dog with a dark muzzle leaning over the white counter." width="804" height="1150" /></li>
+        <li><img loading="lazy" decoding="async" src="/assets/photos/gallery/DSC08751.webp" alt="Orange and white Pomeranian sitting beneath the Golden Paws sign." width="647" height="1150" /></li>
+        <li><img loading="lazy" decoding="async" src="/assets/photos/gallery/IMG_1624.webp" alt="Caramel-colored dog with a rounded muzzle standing below the Golden Paws sign." width="897" height="1150" /></li>
+        <li><img loading="lazy" decoding="async" src="/assets/photos/gallery/IMG_1629.webp" alt="Wheaten-colored dog with a short body trim, soft ears and a maple-leaf bandana." width="863" height="1150" /></li>
+        <li><img loading="lazy" decoding="async" src="/assets/photos/gallery/IMG_1638.webp" alt="Brown poodle with a rounded topknot, long ears and a green bandana." width="839" height="1150" /></li>
+        <li><img loading="lazy" decoding="async" src="/assets/photos/DSC08792.webp" alt="White and gray husky standing on the blue grooming table." width="640" height="915" /></li>
+        <li><img loading="lazy" decoding="async" src="/assets/photos/DSC08806.webp" alt="Golden retriever with a dark patterned bow tie and neatly trimmed paws." width="640" height="960" /></li>
+        <!-- gallery photos end -->
+      </ul>
+      <div class="gp-photo-controls" hidden>
+        <button type="button" aria-label="Previous photo" aria-controls="grooming-photos" id="photo-prev">&#8592;</button>
+        <span id="photo-count" aria-live="polite" aria-atomic="true"></span>
+        <button type="button" aria-label="Next photo" aria-controls="grooming-photos" id="photo-next">&#8594;</button>
       </div>
       <div class="gp-center-cta">
-        <a href="/book" class="gp-btn gp-btn-royal" data-track="booking_click" data-track-label="gallery booking">Book your pet's transformation</a>
+        <a href="/new-client-intake" class="gp-btn gp-btn-royal" data-track="new_client_intake_open" data-track-label="gallery new client">Request your dog's first visit</a>
       </div>
     </div>
   </section>

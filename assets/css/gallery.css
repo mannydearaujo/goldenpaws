@@ -1,0 +1,55 @@
+.gp-gallery-jump {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--gp-charcoal);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+#gallery { scroll-margin-top: 6rem; }
+#gallery .gp-shead { margin-bottom: 1.25rem; }
+.gp-photo-track {
+  display: flex;
+  container-type: inline-size;
+  gap: 1rem;
+  margin: 0;
+  padding: 0 0 .5rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  list-style: none;
+}
+.gp-photo-track li {
+  flex: none;
+  scroll-snap-align: start;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.gp-photo-track img {
+  display: block;
+  width: auto;
+  max-width: none;
+  height: min(122cqw, 54svh, 440px);
+}
+.gp-photo-controls:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: .5rem;
+  font-variant-numeric: tabular-nums;
+}
+.gp-photo-controls button {
+  background: white;
+  color: var(--gp-charcoal);
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  width: 46px;
+  height: 46px;
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+.gp-photo-controls button:disabled { opacity: .45; cursor: default; }
+@media (max-width: 560px) {
+  .gp-photo-track { gap: .65rem; }
+}

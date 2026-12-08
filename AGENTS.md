@@ -61,7 +61,7 @@ Bright/bubbly look:
 
 ## Site structure (42 pages)
 
-- `index.html` — homepage
+- `index.html` — homepage, including the swipeable grooming gallery at `/#gallery`
 - `book.html` — booking choice page
 - `new-client-intake.html` — new-client request page (Tally)
 - `existing-client-booking.html` — existing-client MoeGo booking page
@@ -249,6 +249,11 @@ Site audits clean against the `ai-search-readiness-audit` rubric (Strong band): 
 - Town pages (same day): the 11 indexable `dog-grooming-<town>-ma.html` pages now carry a `.gp-town-cta` row right under the H1 with "New client request" (`new_client_intake_open`, label `<slug> top new client`) and "Existing client booking" (`booking_click`, label `<slug> top existing client`). Before, their first in-page booking link sat 3,500 to 5,300px down on a phone. The row now sits at 390 to 546px on a 375px phone on every town page. Added `.gp-page a.gp-btn-gold` so gold buttons inside page copy keep navy text. `brand.css?v=17`. Page copy, FAQs and JSON-LD unchanged.
 - Service, breed and hub pages (same day): the same two-button row (class `.gp-page-cta`, labels `<slug> top new client` / `<slug> top existing client`) now sits under the H1 on the 4 service-detail pages, the 9 breed pages, `services.html` and `breed-grooming.html` (on the two hubs it sits below the gold rule). On a 375px phone the row is at 330 to 578px on all 15 pages; before, the first in-page booking link was 5,500 to 7,200px down. `brand.css?v=18`. Copy, FAQs and JSON-LD unchanged. Every indexable page now has a booking action on the first phone screen.
 - Service Areas hub (same day): same `.gp-page-cta` row under the H1 (labels `service-areas top new client` / `service-areas top existing client`), at 422 to 546px on a phone. The 404 page and the 11 noindex "coverage moved" stubs were checked and left as they are: their own header shows a Book Appointment button at the top of a short page. Every page on the site now has a booking action on the first phone screen.
+
+**Phase 23 — homepage grooming gallery (December 8, 2026).**
+- The hero links to `/#gallery`. The gallery opens with the most recent upload, supports swiping and keyboard navigation, and links directly to the new-client request. Frames follow each portrait’s proportions edge to edge, with dimensions reserved before loading. Initial selection has nine dog-only Photo Drop portraits and two earlier website photos.
+- Add an approved dog portrait on the Mac with `python3 automation/gallery.py --add "/path/to/portrait.jpg" --alt "Describe the dog and visible cut."` (Python 3 and FFmpeg required). The importer uses Finder Date Added in the source folder and writes a metadata-stripped WebP. To specify a known upload time, pass `--uploaded-at` with a timezone-aware ISO timestamp. The two existing website photos use their first WebP commit dates.
+- The private catalog is `automation/gallery.json`. Edit its descriptions or remove an entry, then run `python3 automation/gallery.py` to sort it and regenerate the static homepage markup. When retiring a gallery-only photo, remove its unused WebP as well. Homepage-only styles and controls live in `assets/css/gallery.css` and `assets/js/gallery.js`.
 
 ## Outstanding / deferred work
 
