@@ -262,6 +262,9 @@ Site audits clean against the `ai-search-readiness-audit` rubric (Strong band): 
 - `new-client-intake.html`: removed the "New clients only" eyebrow and the "Tell Us About Your Dog" H2 above the form (both repeated the hero); the section is now labelled "New client request form" and keeps the vaccine line. The form now starts at 602px on 1280x720 (Full Name visible) and 674px on a 375px phone, above the fixed bar (was 798px).
 - `brand.css?v=19`.
 
+**Phase 25 — Woburn and Arlington town-page refresh (December 11, 2026).**
+- URL Inspection confirmed both pages indexed. Refocused Woburn on double-coat care and Arlington on tidy trims, switching groomers and first puppy visits; added tracked directions to the Lexington salon, synced visible FAQs and JSON-LD, and updated metadata, contextual links from Services and the three affected sitemap dates. Retained the existing canonical URLs and booking paths. Yellow Pages and BBB are out of scope because Manny no longer has access.
+
 ## Outstanding / deferred work
 
 As of 2026-10-14 (updated after the Phase 14 cleanup):
