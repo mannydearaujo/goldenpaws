@@ -265,6 +265,9 @@ Site audits clean against the `ai-search-readiness-audit` rubric (Strong band): 
 **Phase 25 — Woburn and Arlington town-page refresh (December 11, 2026).**
 - URL Inspection confirmed both pages indexed. Refocused Woburn on double-coat care and Arlington on tidy trims, switching groomers and first puppy visits; added tracked directions to the Lexington salon, synced visible FAQs and JSON-LD, and updated metadata, contextual links from Services and the three affected sitemap dates. Retained the existing canonical URLs and booking paths. Yellow Pages and BBB are out of scope because Manny no longer has access.
 
+**Phase 26 — ChatGPT business profile verification (December 16, 2026).**
+- Added the `business-profile-verification` meta tag Manny supplied to the `<head>` of `index.html` only, so ChatGPT's business profile can verify the domain. Keep the tag in place after verification; removing it may un-verify the site.
+
 ## Outstanding / deferred work
 
 As of 2026-10-14 (updated after the Phase 14 cleanup):
