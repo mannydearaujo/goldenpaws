@@ -7,7 +7,7 @@
   "use strict";
   var script = document.currentScript;
   var page = (script && script.getAttribute("data-page")) || "home";
-  var END = new Date(2027, 0, 1);
+  var END = new Date("2027-01-03T00:00:00-05:00"); // Midnight in Lexington, MA
   var bar = document.getElementById("gp-holiday-bar");
 
   if (new Date() >= END) {
@@ -16,24 +16,19 @@
   }
 
   var AUTO_DELAY = 3000; // ms to let the page settle before the flyer pops up
-  var KEY = "gpHoliday2026:december:" + page;
+  var KEY = "gpHoliday2026:revised:" + page;
   var IMG = "/assets/holiday/holiday-schedule-2026";
   var ALT =
     "Golden Paws Pet Grooming Christmas and New Year's grooming schedule. Book your holiday groom early. " +
     "Christmas week: open December 20 to 24, 8:00 AM to 5:00 PM. Closed December 25 and 26. " +
-    "New Year's week: open December 28 to 31, 8:00 AM to 5:00 PM. " +
+    "New Year's week: open December 29 to 31, 8:00 AM to 4:00 PM. Closed January 1 and 2. " +
     "395 Lowell St, Lexington, MA.";
   var FLAKE =
     '<svg viewBox="0 0 24 24" width="{s}" height="{s}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">' +
     '<path d="M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17M9 4l3 2 3-2M9 20l3-2 3 2"/></svg>';
 
-  /* ---- Festive bar motion: rotating dates and falling snow ---- */
+  /* ---- Festive bar motion: falling snow ---- */
   var REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var MSGS = [
-    { l: "Book your holiday groom early.", s: "Book your holiday groom early." },
-    { l: "Christmas week: open 12/20 to 12/24. Closed 12/25 and 12/26.", s: "Open 12/20 to 12/24" },
-    { l: "New Year's week: open 12/28 to 12/31. Open days run 8:00 AM to 5:00 PM.", s: "Open 12/28 to 12/31" }
-  ];
 
   function initBar(el) {
     if (REDUCED) return;
@@ -52,25 +47,6 @@
         fall.appendChild(sp);
       }
     }
-    var sub = el.querySelector(".gp-hb-sub");
-    if (!sub || MSGS.length < 2) return;
-    var lng = sub.querySelector(".gp-hb-sub-long");
-    var sht = sub.querySelector(".gp-hb-sub-short");
-    var idx = 0, paused = false;
-    el.addEventListener("mouseenter", function () { paused = true; });
-    el.addEventListener("mouseleave", function () { paused = false; });
-    el.addEventListener("focusin", function () { paused = true; });
-    el.addEventListener("focusout", function () { paused = false; });
-    setInterval(function () {
-      if (paused || document.hidden) return;
-      sub.classList.add("is-out");
-      setTimeout(function () {
-        idx = (idx + 1) % MSGS.length;
-        lng.textContent = MSGS[idx].l;
-        sht.textContent = MSGS[idx].s;
-        sub.classList.remove("is-out");
-      }, 260);
-    }, 4200);
   }
   if (bar) initBar(bar);
 
@@ -135,8 +111,8 @@
       '<div class="gp-hol-dialog">' +
         '<button type="button" class="gp-hol-close" aria-label="Close holiday schedule">&times;</button>' +
         '<picture>' +
-          '<source type="image/webp" srcset="' + IMG + '.webp?v=2">' +
-          '<img src="' + IMG + '.jpg?v=2" width="900" height="1125" alt="' + ALT + '">' +
+          '<source type="image/webp" srcset="' + IMG + '.webp?v=3">' +
+          '<img src="' + IMG + '.jpg?v=3" width="900" height="1125" alt="' + ALT + '">' +
         '</picture>' +
         '<div class="gp-hol-actions">' + (ACTIONS[page] || ACTIONS.home) + '</div>' +
       '</div>';

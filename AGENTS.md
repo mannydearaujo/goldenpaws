@@ -268,11 +268,14 @@ Site audits clean against the `ai-search-readiness-audit` rubric (Strong band): 
 **Phase 26 — ChatGPT business profile verification (December 16, 2026).**
 - Added the `business-profile-verification` meta tag Manny supplied to the `<head>` of `index.html` only, so ChatGPT's business profile can verify the domain. Keep the tag in place after verification; removing it may un-verify the site.
 
+**Phase 27 — revised Christmas and New Year's hours (December 22, 2026).**
+- Updated the 31 banners, both flyer formats, and homepage structured hours. Open December 29 to 31 from 8:00 AM to 4:00 PM. Closed December 25 and 26 and January 1 and 2. The banner shows all three date ranges together and expires at midnight Eastern on January 3. Holiday CSS is `v=8`, JS is `v=7`, and flyer URLs use `v=3`.
+
 ## Outstanding / deferred work
 
 As of 2026-10-14 (updated after the Phase 14 cleanup):
 - **Audit follow-ups still open (Phase 16):** add prices if Manny wants them; get measured Lighthouse scores. In January 2027 also remove `specialOpeningHoursSpecification` from the homepage schema. `_config.yml` now controls what is published: add any new non-site file at repo root to its `exclude:` list.
-- **Holiday 2026 overlay is LIVE (`dbb8e28`). Remove all seasonal files in early January 2027** (`assets/css/holiday.css`, `assets/js/holiday.js`, `assets/holiday/`, the bar markup plus the CSS/JS tags on all 31 shell pages: `grep -l gp-holiday-bar *.html`); the JS self-disables on 2027-01-01 as a safety net. Bar now on every shell page; approve package pricing (`output/holiday-2026/index.html`, unapproved); set GBP special hours and post the flyer to GBP.
+- **Holiday 2026 overlay is LIVE (`dbb8e28`). Remove all seasonal files on or after January 3, 2027** (`assets/css/holiday.css`, `assets/js/holiday.js`, `assets/holiday/`, the bar markup plus the CSS/JS tags on all 31 shell pages: `grep -l gp-holiday-bar *.html`); the JS self-disables at midnight Eastern on January 3, 2027. Bar now on every shell page; approve package pricing (`output/holiday-2026/index.html`, unapproved); set GBP special hours and post the flyer to GBP.
 - **Reviews remain the single highest-return lever and have not moved in six weeks** (4.6★/117, unchanged since August). Needs a named person asking at pickup daily; at ~580 grooms/month a 5% ask-rate is ~29 reviews/month. Nothing on the website competes with this.
 - **GBP booking link: done by Manny, verified 2026-10-14** — set to `https://goldenpawspetgrooming.com/book` (the Bookings list truncates it to the bare domain, so check the edit field, not the summary). Two things to watch: the public knowledge panel still shows only Website / Directions / Save / Share / Call, so the booking action had not propagated to customers at time of check; and GBP Bookings had recorded 0 for 5.5 months, so re-read that metric in ~2 weeks to confirm it is now registering.
 - **Complete the Google Business Profile** — Google still flags it incomplete, and completeness feeds local ranking on the surface actually doing the work.
