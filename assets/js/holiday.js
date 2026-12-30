@@ -7,7 +7,7 @@
   "use strict";
   var script = document.currentScript;
   var page = (script && script.getAttribute("data-page")) || "home";
-  var END = new Date("2027-01-03T00:00:00-05:00"); // Midnight in Lexington, MA
+  var END = new Date("2027-01-06T00:00:00-05:00"); // Midnight in Lexington, MA
   var bar = document.getElementById("gp-holiday-bar");
 
   if (new Date() >= END) {
@@ -16,12 +16,11 @@
   }
 
   var AUTO_DELAY = 3000; // ms to let the page settle before the flyer pops up
-  var KEY = "gpHoliday2026:revised:" + page;
+  var KEY = "gpHoliday2026:new-year-closure:" + page;
   var IMG = "/assets/holiday/holiday-schedule-2026";
   var ALT =
-    "Golden Paws Pet Grooming Christmas and New Year's grooming schedule. Book your holiday groom early. " +
-    "Christmas week: open December 20 to 24, 8:00 AM to 5:00 PM. Closed December 25 and 26. " +
-    "New Year's week: open December 29 to 31, 8:00 AM to 4:00 PM. Closed January 1 and 2. " +
+    "Happy New Year 2027 from Golden Paws Pet Grooming. " +
+    "Closed December 31 through January 4. We reopen Tuesday, January 5. " +
     "395 Lowell St, Lexington, MA.";
   var FLAKE =
     '<svg viewBox="0 0 24 24" width="{s}" height="{s}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">' +
@@ -111,8 +110,8 @@
       '<div class="gp-hol-dialog">' +
         '<button type="button" class="gp-hol-close" aria-label="Close holiday schedule">&times;</button>' +
         '<picture>' +
-          '<source type="image/webp" srcset="' + IMG + '.webp?v=3">' +
-          '<img src="' + IMG + '.jpg?v=3" width="900" height="1125" alt="' + ALT + '">' +
+          '<source type="image/webp" srcset="' + IMG + '.webp?v=4">' +
+          '<img src="' + IMG + '.jpg?v=4" width="900" height="1125" alt="' + ALT + '">' +
         '</picture>' +
         '<div class="gp-hol-actions">' + (ACTIONS[page] || ACTIONS.home) + '</div>' +
       '</div>';
